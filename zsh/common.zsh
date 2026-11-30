@@ -68,6 +68,10 @@ if (( $+commands[dpkg] )); then
   alias di="sudo dpkg -i"
 fi
 
+if (( $+commands[go-task] )) && (( ! $+commands[task] )); then
+  alias task="go-task"
+fi
+
 if (( $+commands[node-alias] )); then
   alias n="node-alias"
   alias b="NODE_ALIAS_MANAGER=bun node-alias"

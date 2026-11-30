@@ -7,6 +7,10 @@
       then:
         - package:
             - pacman: git-delta
+    - family: fedora
+      then:
+        - package:
+            - dnf: git-delta
     - arch: amd64
       os: linux
       then:

@@ -49,6 +49,10 @@ if (( $+commands[pacman] )); then
   plugins+=("archlinux")
 fi
 
+if (( $+commands[dnf] )); then
+  plugins+=("dnf")
+fi
+
 if (( $+commands[aws] )); then
   plugins+=("aws")
 fi

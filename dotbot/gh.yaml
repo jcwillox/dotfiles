@@ -7,6 +7,10 @@
       then:
         - package:
             - pacman: github-cli
+    - family: fedora
+      then:
+        - package:
+            - dnf: gh
     - arch: amd64
       os: linux
       then:

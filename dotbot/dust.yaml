@@ -7,6 +7,10 @@
       then:
         - package:
             - pacman: dust
+    - family: fedora
+      then:
+        - package:
+            - dnf: du-dust
     - arch: amd64
       os: linux
       then:

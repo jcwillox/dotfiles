@@ -8,6 +8,10 @@
       then:
         - package:
             - pacman: yazi
+    - family: fedora
+      then:
+        - package:
+            - dnf: yazi # terra
 
     - os: linux
       arch: amd64

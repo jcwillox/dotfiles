@@ -1,0 +1,101 @@
+- shell:
+    command: rpm -q terra-release >/dev/null 2>&1 || printf install
+    capture: true
+    stdout: false
+    desc: false
+
+- if:
+    condition:
+      - '{{ eq .Stdout "install" }}'
+    then:
+      shell:
+        desc: "Adding Terra repository"
+        command: dnf install -y --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
+        sudo: true
+
+- shell:
+    command: dnf repo list --enabled 2>/dev/null | grep -q '^google-chrome' || printf install
+    capture: true
+    stdout: false
+    desc: false
+
+- if:
+    condition:
+      - '{{ eq .Stdout "install" }}'
+    then:
+      shell:
+        desc: "Enabling Google Chrome repository"
+        command: dnf install -y fedora-workstation-repositories && dnf config-manager setopt google-chrome.enabled=1
+        sudo: true
+
+- shell:
+    command: cmp -s config/1password.repo /etc/yum.repos.d/1password.repo || printf install
+    capture: true
+    stdout: false
+    desc: false
+
+- if:
+    condition:
+      - '{{ eq .Stdout "install" }}'
+    then:
+      shell:
+        desc: "Adding 1Password repository"
+        command: rpm --import https://downloads.1password.com/linux/keys/1password.asc && install -m 644 config/1password.repo /etc/yum.repos.d/1password.repo
+        sudo: true
+
+# core packages
+- package:
+    - btop
+    - ripgrep
+
+# main packages
+- package:
+    - fd-find
+    - hyperfine
+    - hexyl
+    - uv
+    - lazygit
+
+# not packaged for fedora
+- install:
+    name: "lazydocker"
+    url: "https://github.com/jesseduffield/lazydocker"
+    try_sudo: true
+    download:
+      url: "/releases/download/v{{ .Version }}/lazydocker_{{ .Version }}_Linux_x86_64.tar.gz"
+      extract:
+        "lazydocker":
+          path: "{{ Local }}/bin"
+
+# extra packages
+- package:
+    - 7zip
+    - duf
+    - dysk # terra
+    - syncthing
+    - localsend-bin # terra
+
+# apps (vendor repos and terra)
+- package:
+    - google-chrome-stable
+    - 1password
+    - ghostty # terra
+    # - vicinae # terra
+
+# docker
+- package:
+    - moby-engine
+    - docker-compose
+    - docker-buildx
+    # sudo systemctl enable --now docker
+    # sudo usermod -aG docker $USER
+    # newgrp docker
+
+# fonts
+- package:
+    - fira-code-fonts
+    - firacode-nerd-fonts # terra
+    - meslo-nerd-fonts # terra
+    - open-sans-fonts
+    - google-roboto-fonts
+    - google-noto-sans-fonts

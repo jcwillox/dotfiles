@@ -7,6 +7,10 @@
       then:
         - package:
             - pacman: eza
+    - family: fedora
+      then:
+        - package:
+            - dnf: eza
     - arch: amd64
       os: linux
       then:

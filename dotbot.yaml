@@ -13,7 +13,7 @@ profiles:
     - eza
     - bat
     - fastfetch
-    - vim
+    # - vim
     - dust
     - sd
     - delta
@@ -29,6 +29,16 @@ profiles:
     - gdb
     - gh
     - fnm
+  fedora:
+    - fedora
+    - *ubuntu
+    - gh
+    - fnm
+    - mpv
+    - golang
+    # - seclists
+    - task
+    - sshd
   cachyos:
     - *ubuntu
     - gh
@@ -55,6 +65,7 @@ default_profile:
   - wsl:  '{{ IsWSL }}'
   - kali: '{{ MatchDistro "kali" }}'
   - cachyos: '{{ MatchDistro "cachyos" }}'
+  - fedora: '{{ MatchDistro "fedora" }}'
   - darwin: '{{ eq OS "darwin" }}'
   - ubuntu
 

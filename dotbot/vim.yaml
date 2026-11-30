@@ -1,4 +1,6 @@
-- package: vim
+- package:
+    - dnf: vim-enhanced
+      os: vim
 
 - link:
     ~/.config/vim/vimrc:

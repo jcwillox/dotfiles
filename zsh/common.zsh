@@ -11,6 +11,7 @@ export PATH="$HOME/bin:$HOME/.local/bin:$PATH"
 export LESS='-R'
 export PAGER='less -F'
 export PI_CACHE_RETENTION="long"
+export PLANNOTATOR_PORT="19432-19441"
 
 if [ -d "$HOME/go/bin" ] ; then
   export PATH="$HOME/go/bin:$PATH"
@@ -55,6 +56,8 @@ alias envc="env | bat -l ini"
 alias ff="fastfetch"
 alias bui="brew outdated | gum choose --no-limit | xargs brew upgrade"
 alias cls="clear"
+alias pi-home='PI_CODING_AGENT_DIR="$HOME/.pi/profiles/home" pi'
+alias pi-work='PI_CODING_AGENT_DIR="$HOME/.pi/profiles/work" pi'
 alias dtemp="docker run --rm -it -v /etc/localtime:/etc/localtime:ro --name dotfiles ghcr.io/jcwillox/dotfiles:latest"
 
 # colorize
@@ -105,6 +108,14 @@ batw() {
 
 codew() {
   code $(which "$1")
+}
+
+pi() {
+  if [[ $HERDR_ENV == 1 ]]; then
+    SSH_CLIENT="${SSH_CLIENT:-herdr}" command pi "$@"
+  else
+    command pi "$@"
+  fi
 }
 
 if (( $+commands[yazi] )); then

@@ -11,6 +11,8 @@ export PATH="$HOME/bin:$HOME/.local/bin:$PATH"
 export LESS='-R'
 export PAGER='less -F'
 export PI_CACHE_RETENTION="long"
+export PI_CLIPBOARD_OSC52=1
+export PI_CODING_AGENT_DIR="${PI_CODING_AGENT_DIR:-${${:-$HOME/.pi/agent}:A}}"
 export PLANNOTATOR_PORT="19432-19441"
 
 if [ -d "$HOME/go/bin" ] ; then
@@ -108,14 +110,6 @@ batw() {
 
 codew() {
   code $(which "$1")
-}
-
-pi() {
-  if [[ $HERDR_ENV == 1 ]]; then
-    SSH_CLIENT="${SSH_CLIENT:-herdr}" command pi "$@"
-  else
-    command pi "$@"
-  fi
 }
 
 if (( $+commands[yazi] )); then

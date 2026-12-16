@@ -4,6 +4,11 @@
         - package:
             - brew: fresh-editor
 
+    - family: fedora
+      then:
+        - package:
+            - dnf: fresh # terra
+
     - os: linux
       arch: amd64
       then:

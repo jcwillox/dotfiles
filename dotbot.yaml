@@ -65,7 +65,7 @@ default_profile:
   - wsl:  '{{ IsWSL }}'
   - kali: '{{ MatchDistro "kali" }}'
   - cachyos: '{{ MatchDistro "cachyos" }}'
-  - fedora: '{{ MatchDistro "fedora" }}'
+  - fedora: '{{ MatchDistro "\"fedora" }}'
   - darwin: '{{ eq OS "darwin" }}'
   - ubuntu
 

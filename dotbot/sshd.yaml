@@ -13,5 +13,5 @@
     then:
       shell:
         desc: "Installing sshd hardening config"
-        command: install -m 644 ssh/sshd-hardening.conf /etc/ssh/sshd_config.d/40-hardening.conf
+        command: install -m 644 ssh/sshd-hardening.conf /etc/ssh/sshd_config.d/40-hardening.conf && chmod 755 /etc/ssh/sshd_config.d
         sudo: true

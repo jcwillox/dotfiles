@@ -6,11 +6,14 @@
     "nerd_font_icons": true,
     "hot_exit": false,
     "trim_trailing_whitespace_on_save": true,
-    "whitespace_spaces_trailing": true
+    "whitespace_spaces_trailing": true,
+    "tab_size": 2
   },
   "file_explorer": {
     "tree_indicator_collapsed": "\uf460",
-    "tree_indicator_expanded": "\uf47c"
+    "tree_indicator_expanded": "\uf47c",
+    "show_hidden": true,
+    "show_gitignored": true
   },
   "keybindings": [
     {
@@ -25,5 +28,6 @@
       { "command": "ty", "args": ["server"] },
       { "command": "ruff", "args": ["server"] }
     ]
-  }
+  },
+  "version": 4
 }
